@@ -1,0 +1,42 @@
+name: Pull MongoDB Docker Images
+
+on:
+  workflow_dispatch:
+
+jobs:
+  pull-and-save:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 拉取 Rocket.Chat 镜像
+      - name: Pull Rocket.Chat image
+        run: |
+          docker pull registry.rocket.chat/rocketchat/rocket.chat:latest
+
+      - name: Save Rocket.Chat image to tar
+        run: |
+          docker save registry.rocket.chat/rocketchat/rocket.chat:latest -o rocketchat.tar
+
+      - name: Upload Rocket.Chat artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rocketchat-image
+          path: rocketchat.tar
+
+      # 拉取 MongoDB 6.0 镜像
+      - name: Pull MongoDB image
+        run: |
+          docker pull mongo:6.0
+
+      - name: Save MongoDB image to tar
+        run: |
+          docker save mongo:6.0 -o mongo_6.0.tar
+
+      - name: Upload MongoDB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mongo-image
+          path: mongo_6.0.tar
