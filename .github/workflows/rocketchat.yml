@@ -1,0 +1,25 @@
+name: Pull Rocket.Chat Docker Image
+
+on:
+  workflow_dispatch:
+
+jobs:
+  pull-and-save:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Pull Rocket.Chat image
+        run: |
+          docker pull registry.rocket.chat/rocketchat/rocket.chat:latest
+
+      - name: Save image to tar
+        run: |
+          docker save registry.rocket.chat/rocketchat/rocket.chat:latest -o rocketchat.tar
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rocketchat-image
+          path: rocketchat.tar
