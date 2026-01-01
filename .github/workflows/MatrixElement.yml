@@ -1,0 +1,47 @@
+name: Pull Matrix + Element Docker Images
+
+on:
+  workflow_dispatch:
+
+jobs:
+  pull-and-save:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ------------------------------
+      # 拉取 Matrix Synapse 镜像
+      # ------------------------------
+      - name: Pull Matrix Synapse image
+        run: |
+          docker pull matrixdotorg/synapse:latest
+
+      - name: Save Matrix Synapse image to tar
+        run: |
+          docker save matrixdotorg/synapse:latest -o synapse.tar
+
+      - name: Upload Matrix Synapse artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: synapse-image
+          path: synapse.tar
+
+      # ------------------------------
+      # 拉取 Element Web 镜像
+      # ------------------------------
+      - name: Pull Element Web image
+        run: |
+          docker pull vectorim/element-web:latest
+
+      - name: Save Element Web image to tar
+        run: |
+          docker save vectorim/element-web:latest -o element-web.tar
+
+      - name: Upload Element Web artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: element-web-image
+          path: element-web.tar
